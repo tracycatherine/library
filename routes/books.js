@@ -3,10 +3,10 @@ const router = express.Router();
 const db = require('../data/database');
 const Book = require('../models/Book');
 
-// Simplified middleware
-router.use(async (req, res, next) => {
+// Simplified middleware - FIXED
+router.use((req, res, next) => {
   try {
-    await db.checkConnection();
+    db.getDatabase();
     next();
   } catch (error) {
     console.error('Database connection error:', error);
